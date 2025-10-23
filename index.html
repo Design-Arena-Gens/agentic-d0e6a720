@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ritam Reviews Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div class="brand-text">
+          <div class="brand-title">Ritam Reviews Dashboard</div>
+          <div class="brand-subtitle">Unified hotel review management</div>
+        </div>
+      </div>
+      <div class="overview" aria-label="Sentiment overview">
+        <div class="overview-item">
+          <div class="overview-label">Positive</div>
+          <div class="overview-value" id="metric-positive">0</div>
+        </div>
+        <div class="overview-item">
+          <div class="overview-label">Neutral</div>
+          <div class="overview-value" id="metric-neutral">0</div>
+        </div>
+        <div class="overview-item">
+          <div class="overview-label">Negative</div>
+          <div class="overview-value" id="metric-negative">0</div>
+        </div>
+        <div class="sentiment-bar" role="img" aria-label="Sentiment distribution">
+          <div class="bar positive" id="bar-positive" style="width: 33%"></div>
+          <div class="bar neutral" id="bar-neutral" style="width: 33%"></div>
+          <div class="bar negative" id="bar-negative" style="width: 34%"></div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn ghost small" href="/public/ritam-dashboard.svg" download>Download SVG</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="left-column" aria-label="Recent reviews feed">
+        <div class="left-header">
+          <div class="left-title">Recent Reviews</div>
+          <div class="filters">
+            <button class="chip is-active" data-filter="all">All</button>
+            <button class="chip" data-filter="positive">Positive</button>
+            <button class="chip" data-filter="neutral">Neutral</button>
+            <button class="chip" data-filter="negative">Negative</button>
+          </div>
+          <div class="search">
+            <input id="searchInput" type="search" placeholder="Search by guest, source, or text…" aria-label="Search reviews" />
+          </div>
+        </div>
+        <div id="reviewsList" class="reviews-list" role="list"></div>
+      </aside>
+
+      <section class="right-column" aria-live="polite">
+        <div id="placeholder" class="placeholder">
+          <div class="placeholder-icon">🧭</div>
+          <div class="placeholder-title">Select a review to get started</div>
+          <div class="placeholder-subtitle">View full text, AI analysis, and suggested reply.</div>
+        </div>
+
+        <div id="detailsPanel" class="details hidden">
+          <div class="detail-header">
+            <div class="detail-breadcrumbs"><span id="detailSource"></span> • <span id="detailDate"></span></div>
+            <div class="detail-rating" id="detailStars"></div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-meta">
+              <div class="avatar" id="detailAvatar" aria-hidden="true"></div>
+              <div>
+                <div class="guest-name" id="detailGuest">—</div>
+                <div class="guest-sub" id="detailLocation">—</div>
+              </div>
+            </div>
+            <div class="review-text" id="detailText"></div>
+          </div>
+
+          <div class="insights">
+            <div class="insight-card">
+              <div class="insight-title">AI Sentiment Analysis</div>
+              <div class="insight-content">
+                <div class="sentiment-pill" id="detailSentiment">
+                  <span class="dot"></span>
+                  <span class="label">—</span>
+                </div>
+                <div class="topics" id="detailTopics"></div>
+              </div>
+            </div>
+
+            <div class="insight-card highlight">
+              <div class="insight-title">Ritam AI Suggests:</div>
+              <div class="suggestion" id="aiSuggestion"></div>
+              <div class="reply-box">
+                <label for="replyTextarea" class="reply-label">Edit reply</label>
+                <textarea id="replyTextarea" rows="6" placeholder="Polish the suggested reply before posting"></textarea>
+                <div class="actions">
+                  <button id="approveBtn" class="btn primary">Approve & Post</button>
+                  <button id="copyBtn" class="btn ghost">Copy</button>
+                </div>
+                <div id="postStatus" class="post-status" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="reviewCardTemplate">
+      <article class="review-card" role="listitem">
+        <div class="review-left">
+          <div class="source-icon"></div>
+          <div class="review-main">
+            <div class="row-1">
+              <div class="guest"></div>
+              <div class="stars"></div>
+            </div>
+            <div class="row-2 snippet"></div>
+            <div class="row-3 meta">
+              <span class="source"></span>
+              <span class="dot-sep">•</span>
+              <span class="date"></span>
+            </div>
+          </div>
+        </div>
+        <div class="review-right">
+          <span class="sentiment-dot" title="Sentiment"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
